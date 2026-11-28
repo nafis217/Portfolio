@@ -153,23 +153,5 @@ export const EXPERIMENT_PROJECTS: ProjectItem[] = [
     category: "Computer Vision",
     technologies: ["Python", "Computer Vision", "MQTT"],
     githubUrl: "https://github.com/nafis217/Hand-Gesture-Home-Automation-System"
-  },
-  {
-    id: "weather-app",
-    number: "07",
-    title: "Weather Application",
-    description: "Asynchronous weather forecasting dashboard demonstrating clean REST API integration, query caching, and responsive frontend UI.",
-    category: "Web Application",
-    technologies: ["JavaScript", "HTML5", "CSS3", "REST API"],
-    githubUrl: "https://github.com/nafis217/weather-app"
-  },
-  {
-    id: "todo-app",
-    number: "08",
-    title: "Todo Application",
-    description: "Client-side task management tool focusing on state management, category filtering, and browser local storage persistence.",
-    category: "Web Utility",
-    technologies: ["JavaScript", "HTML5", "CSS3"],
-    githubUrl: "https://github.com/nafis217/Todo-List"
   }
 ];

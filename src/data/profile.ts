@@ -38,7 +38,7 @@ export const PROFILE_DATA: Profile = {
     email: "nafisalsafayet7@gmail.com",
     github: "https://github.com/nafis217",
     githubHandle: "nafis217",
-    linkedin: "https://www.linkedin.com/in/md-nafis-al-safayet-040569322/",
+    linkedin: "https://www.linkedin.com/in/mdnafisalsafayet/",
   },
   about: {
     philosophy: "Outside writing code, I'm interested in understanding how products and businesses actually work. That curiosity often influences the systems I build — especially internal tools where usability matters as much as engineering.",

@@ -8,11 +8,14 @@ import {
   useTransform,
   type MotionValue,
 } from 'motion/react';
-import { AlertCircle, ArrowLeft, ArrowRight, ArrowUpRight, Layers, X } from 'lucide-react';
+import { AlertCircle, ArrowLeft, ArrowRight, ArrowUpRight, Award, Layers, X } from 'lucide-react';
 import { SELECTED_PROJECTS, EXPERIMENT_PROJECTS, type ProjectItem, type ProjectTheme } from '../data/projects';
+import { HONORS_DATA } from '../data/education';
 import { useMediaQuery } from '../hooks/useMediaQuery';
-import { scrollToY, startScroll, stopScroll } from '../lib/scroll';
+import { useDialog } from '../hooks/useDialog';
+import { scrollToY } from '../lib/scroll';
 import { GithubIcon } from './SocialIcons';
+import { Certificate } from './Certificate';
 import { ProjectArt } from './ProjectArt';
 import { Reveal } from './ui/Reveal';
 import { SpotlightCard } from './ui/SpotlightCard';
@@ -119,39 +122,7 @@ function CaseModal({ project, onClose }: { project: ProjectItem; onClose: () => 
   const details = project.caseStudyDetails;
   const theme = themeOf(project);
 
-  useEffect(() => {
-    const previouslyFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    stopScroll();
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    dialogRef.current?.querySelector<HTMLElement>('button')?.focus();
-
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        onClose();
-        return;
-      }
-      if (e.key !== 'Tab' || !dialogRef.current) return;
-      const focusables = dialogRef.current.querySelectorAll<HTMLElement>('button, a[href]');
-      if (focusables.length === 0) return;
-      const first = focusables[0];
-      const last = focusables[focusables.length - 1];
-      if (e.shiftKey && document.activeElement === first) {
-        e.preventDefault();
-        last.focus();
-      } else if (!e.shiftKey && document.activeElement === last) {
-        e.preventDefault();
-        first.focus();
-      }
-    };
-    document.addEventListener('keydown', onKey);
-    return () => {
-      document.removeEventListener('keydown', onKey);
-      document.body.style.overflow = prevOverflow;
-      startScroll();
-      previouslyFocused?.focus();
-    };
-  }, [onClose]);
+  useDialog(dialogRef, onClose);
 
   if (!details) return null;
 
@@ -492,13 +463,13 @@ export function Projects() {
         {pinned ? <Stage onOpen={setActive} /> : <Carousel onOpen={setActive} />}
       </div>
 
-      {/* Archive */}
+      {/* Experiments & recognition */}
       <div className="page-container pb-24 pt-16 lg:pt-28">
         <Reveal className="mb-8 border-t border-line pt-10">
-          <h3 className="font-display text-4xl text-fg sm:text-5xl">Experiments &amp; Archive</h3>
-          <p className="mt-2 font-mono text-xs text-subtle">Smaller projects, API integrations and computer-vision experiments.</p>
+          <h3 className="font-display text-4xl text-fg sm:text-5xl">Experiments &amp; Recognition</h3>
+          <p className="mt-2 font-mono text-xs text-subtle">A computer-vision experiment, and recognition earned at work.</p>
         </Reveal>
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
           {EXPERIMENT_PROJECTS.map((exp, i) => (
             <Reveal key={exp.id} delay={i * 0.1}>
               <SpotlightCard tilt className="flex h-full flex-col justify-between gap-5 p-6">
@@ -523,6 +494,27 @@ export function Projects() {
                       <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </a>
                   )}
+                </div>
+              </SpotlightCard>
+            </Reveal>
+          ))}
+
+          {HONORS_DATA.map((honor, i) => (
+            <Reveal key={honor.title} delay={(EXPERIMENT_PROJECTS.length + i) * 0.1}>
+              <SpotlightCard tilt className="flex h-full flex-col justify-between gap-5 !bg-sand/70 p-6">
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between font-mono text-xs">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-ink text-sand">
+                      <Award className="h-5 w-5" aria-hidden="true" />
+                    </span>
+                    <span className="chip !text-fg">{honor.year}</span>
+                  </div>
+                  <h4 className="font-display text-3xl text-fg">{honor.title}</h4>
+                  {honor.description && <p className="text-sm leading-relaxed text-muted">{honor.description}</p>}
+                </div>
+                <div className="flex items-center justify-between gap-4 border-t border-line pt-4">
+                  <p className="font-mono text-xs font-semibold text-fg">Awarded by {honor.issuer}</p>
+                  <Certificate honor={honor} />
                 </div>
               </SpotlightCard>
             </Reveal>

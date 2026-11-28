@@ -41,13 +41,16 @@ export interface Honor {
   issuer: string;
   year: string;
   description?: string;
+  /** Image path relative to /public. */
+  certificate?: string;
 }
 
 export const HONORS_DATA: Honor[] = [
   {
     title: "Employee of the Month",
     issuer: "Clicko Digital",
-    year: "2026",
-    description: "Recognized for outstanding performance and contribution to software development initiatives."
+    year: "Dec 2025",
+    description: "Recognized for outstanding performance and contribution to software development initiatives.",
+    certificate: "certificates/employee-of-the-month-dec-2025.jpg"
   }
 ];

@@ -10,7 +10,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
   },
   {
     category: "Backend & APIs",
-    skills: ["C#", "ASP.NET Core", ".NET", "Node.js", "REST APIs", "Authentication & RBAC", "Python"]
+    skills: ["C#", "ASP.NET Core", "Node.js", "REST APIs", "Authentication & RBAC", "Python"]
   },
   {
     category: "Database & Storage",
@@ -18,10 +18,10 @@ export const SKILL_GROUPS: SkillGroup[] = [
   },
   {
     category: "Tools & Infrastructure",
-    skills: ["Git", "GitHub", "Postman", "Docker", "IIS", "VS Code"]
+    skills: ["Git", "Docker", "IIS"]
   },
   {
     category: "E-Commerce",
-    skills: ["Shopify", "Liquid", "Theme Development"]
+    skills: ["Shopify", "Liquid"]
   }
 ];

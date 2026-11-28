@@ -1,5 +1,6 @@
 import { Award, GraduationCap } from 'lucide-react';
 import { EDUCATION_DATA, HONORS_DATA } from '../data/education';
+import { Certificate } from './Certificate';
 import { Reveal } from './ui/Reveal';
 import { SectionHeading } from './ui/SectionHeading';
 import { SpotlightCard } from './ui/SpotlightCard';
@@ -68,6 +69,7 @@ export function Education() {
                   <h4 className="font-display text-lg font-bold text-fg">{h.title}</h4>
                   <p className="font-mono text-xs text-muted">{h.issuer}</p>
                   {h.description && <p className="pt-1 text-xs text-muted">{h.description}</p>}
+                  <Certificate honor={h} variant="button" />
                 </SpotlightCard>
               </Reveal>
             ))}
