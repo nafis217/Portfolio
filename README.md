@@ -36,4 +36,6 @@ Hosted on **Cloudflare Pages**, connected to this repo's `main` branch: every pu
 - Output directory: `dist`
 - Environment variable: `NODE_VERSION=22`
 
-Assets use relative paths (`base: './'`), so the site also works under a sub-path. The GitHub Actions workflow in `.github/workflows/deploy.yml` is an alternative GitHub Pages deploy.
+Assets use relative paths (`base: './'`), so the site also works under a sub-path.
+
+The old `nafis217.github.io/Portfolio` address forwards here (see the script at the top of `index.html`).

@@ -1,5 +1,6 @@
 import { ArrowUp } from 'lucide-react';
 import { PROFILE_DATA } from '../data/profile';
+import { scrollToY } from '../lib/scroll';
 
 export function Footer() {
   return (
@@ -13,7 +14,7 @@ export function Footer() {
           <span>© {new Date().getFullYear()} {PROFILE_DATA.name}</span>
           <button
             type="button"
-            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            onClick={() => scrollToY(0)}
             className="flex items-center gap-1.5 rounded-full border border-white/20 px-3 py-2 text-paper/80 transition-colors hover:border-accent hover:text-accent"
             aria-label="Back to top"
           >

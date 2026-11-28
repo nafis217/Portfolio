@@ -467,7 +467,7 @@ export function Projects() {
       <div className="page-container pb-24 pt-16 lg:pt-28">
         <Reveal className="mb-8 border-t border-line pt-10">
           <h3 className="font-display text-4xl text-fg sm:text-5xl">Experiments &amp; Recognition</h3>
-          <p className="mt-2 font-mono text-xs text-subtle">A computer-vision experiment, and recognition earned at work.</p>
+          <p className="mt-2 font-mono text-xs text-subtle">Academic machine-learning projects, and recognition earned at work.</p>
         </Reveal>
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
           {EXPERIMENT_PROJECTS.map((exp, i) => (

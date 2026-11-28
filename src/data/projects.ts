@@ -90,7 +90,8 @@ export const SELECTED_PROJECTS: ProjectItem[] = [
     description: "Multi-tenant salon SaaS platform with booking, real-time queues, POS, staff management and payment workflows. Tenant isolation is enforced with PostgreSQL Row-Level Security and Entity Framework Core.",
     images: [], // drop files in public/projects/my-salon/ and list e.g. "projects/my-salon/cover.png"
     metrics: ["Designed for 1,000+ salon tenants"],
-    technologies: ["Next.js", "TypeScript", "ASP.NET Core", "PostgreSQL", "SignalR", "Docker"]
+    technologies: ["Next.js", "TypeScript", "ASP.NET Core", "PostgreSQL", "SignalR", "Docker"],
+    githubUrl: "https://github.com/nafis217/My-salon"
   },
   {
     id: "pink-fresh",
@@ -153,5 +154,23 @@ export const EXPERIMENT_PROJECTS: ProjectItem[] = [
     category: "Computer Vision",
     technologies: ["Python", "Computer Vision", "MQTT"],
     githubUrl: "https://github.com/nafis217/Hand-Gesture-Home-Automation-System"
+  },
+  {
+    id: "fake-news",
+    number: "07",
+    title: "Fake News Detection with BERT",
+    description: "Team project that analyzes fake and true news articles, balances the dataset and builds a text classifier with a custom BERT layer in TensorFlow Keras.",
+    category: "Natural Language Processing",
+    technologies: ["Python", "BERT", "TensorFlow", "NLP"],
+    githubUrl: "https://github.com/nafis217/Fake-News-Detection-using-NLP-and-BERT"
+  },
+  {
+    id: "heart-sound",
+    number: "08",
+    title: "Heart Sound Classification",
+    description: "Team project on two-class classification of PASCAL heart sound signals using continuous wavelet transform features.",
+    category: "Signal Processing",
+    technologies: ["Python", "Wavelet Transform", "Jupyter"],
+    githubUrl: "https://github.com/nafis217/Computer-Vision-Project"
   }
 ];
