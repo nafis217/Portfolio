@@ -19,7 +19,7 @@ export function useDialog(ref: RefObject<HTMLElement | null>, onClose: () => voi
         return;
       }
       if (e.key !== 'Tab' || !ref.current) return;
-      const focusables = ref.current.querySelectorAll<HTMLElement>('button, a[href]');
+      const focusables = ref.current.querySelectorAll<HTMLElement>('button:not([disabled]), a[href], input:not([tabindex="-1"]), select, textarea');
       if (focusables.length === 0) return;
       const first = focusables[0];
       const last = focusables[focusables.length - 1];

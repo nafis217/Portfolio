@@ -15,6 +15,7 @@ import { Education } from './components/Education';
 import { HowIWork } from './components/HowIWork';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
+import { VisitorExperience } from './components/VisitorExperience';
 
 export function App() {
   return (
@@ -39,6 +40,7 @@ export function App() {
           <Contact />
         </main>
         <Footer />
+        <VisitorExperience />
       </div>
     </MotionConfig>
   );

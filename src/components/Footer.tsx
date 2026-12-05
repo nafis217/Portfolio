@@ -1,6 +1,7 @@
 import { ArrowUp } from 'lucide-react';
 import { PROFILE_DATA } from '../data/profile';
 import { scrollToY } from '../lib/scroll';
+import { openPrivacySettings } from '../lib/visitor';
 
 export function Footer() {
   return (
@@ -12,6 +13,9 @@ export function Footer() {
         </div>
         <div className="flex items-center gap-5">
           <span>© {new Date().getFullYear()} {PROFILE_DATA.name}</span>
+          <button type="button" onClick={openPrivacySettings} className="underline-offset-4 transition-colors hover:text-accent hover:underline">
+            Privacy
+          </button>
           <button
             type="button"
             onClick={() => scrollToY(0)}
